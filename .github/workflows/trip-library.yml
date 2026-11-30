@@ -1,0 +1,31 @@
+name: Trip Library acceptance
+on:
+  pull_request:
+    paths:
+      - index.html
+      - trip-library.html
+      - prompt-library.html
+      - tests/trip-library.test.mjs
+      - tests/browser/trip-library-browser.test.mjs
+      - tests/helpers/research-browser-binary.mjs
+      - scripts/prepare-research-browser.mjs
+      - package.json
+      - package-lock.json
+      - .github/workflows/trip-library.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  trip-library:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: node --test tests/trip-library.test.mjs
+      - run: npm run setup:research-browser
+      - run: node --test --test-timeout=60000 tests/browser/trip-library-browser.test.mjs
