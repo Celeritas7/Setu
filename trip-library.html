@@ -5,14 +5,16 @@
 <title>Trip Library · Setu</title>
 <link rel="icon" href="icons/icon-192.png">
 <style>
-:root{color-scheme:light dark;font:16px/1.55 system-ui,sans-serif;--accent:#367c72}*{box-sizing:border-box}body{margin:0}main,header{max-width:920px;margin:auto;padding:1rem}h1,h2,h3,p{margin:.4rem 0 .8rem}header{display:flex;gap:1rem;align-items:center}a{color:inherit}main>p{max-width:76ch}.controls{display:flex;gap:1rem;flex-wrap:wrap;align-items:end;margin:1.5rem 0}label{display:grid;gap:.3rem}select,button{font:inherit;padding:.6rem;border:1px solid #888;border-radius:.5rem}button{cursor:pointer}button[aria-pressed=true]{background:var(--accent);color:white}.group{border:1px solid #8888;border-radius:1rem;margin:1rem 0;padding:1rem}.options{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}.plan{border:1px solid #8888;border-radius:.65rem;padding:.8rem}.amount{font-size:1.65rem;font-weight:700}.muted,small{opacity:.8}dl{display:grid;grid-template-columns:1fr auto;margin:.5rem 0}dt,dd{margin:0}ol{padding-left:1.4rem}li{margin-bottom:.5rem}summary{cursor:pointer;font-weight:600}#status{min-height:1.6em}button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+:root{color-scheme:light dark;font:16px/1.55 system-ui,sans-serif;--accent:#367c72}*{box-sizing:border-box}body{margin:0}main,header{max-width:920px;margin:auto;padding:1rem}h1,h2,h3,p{margin:.4rem 0 .8rem}header{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}a{color:inherit}main>p{max-width:76ch}.controls{display:flex;gap:1rem;flex-wrap:wrap;align-items:end;margin:1.5rem 0}label{display:grid;gap:.3rem}input[type=search],select,button{font:inherit;padding:.6rem;border:1px solid #888;border-radius:.5rem}button{cursor:pointer}button[aria-pressed=true]{background:var(--accent);color:white}.group{border:1px solid #8888;border-radius:1rem;margin:1rem 0;padding:1rem}.options{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}.plan{min-width:0;overflow-wrap:anywhere;border:1px solid #8888;border-radius:.65rem;padding:.8rem}.amount{font-size:1.65rem;font-weight:700}.muted,small{opacity:.8}dl{display:grid;grid-template-columns:1fr auto;margin:.5rem 0}dt,dd{margin:0}ol{padding-left:1.4rem}li{margin-bottom:.5rem}summary{cursor:pointer;font-weight:600}#status{min-height:1.6em}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+.controls>*{min-width:0;max-width:100%}.controls input[type=search]{width:100%;max-width:19rem}.pagination{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin:1rem 0}.pagination[hidden]{display:none}.pagination button:disabled{opacity:.5;cursor:default}.group{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
 <header><a href="index.html">← Setu</a><strong>TRIP LIBRARY</strong><a href="prompt-library.html">Prompt Library</a></header>
 <main><h1>Choose your next trip</h1><p>Compare ready-made itineraries by duration and budget. All amounts are planning estimates in JPY per adult from the southern Saitama area, dated 2026-11-30; not checked live. No dates, bookings or live transport guarantees. Check official pass terms, fares, operating schedules, weather and accommodation before travelling.</p>
-<div class="controls"><label>Duration<select id="duration"><option value="">Any duration</option></select></label><label>Maximum budget<select id="budget"><option value="">Any budget</option><option value="5000">¥5,000</option><option value="10000">¥10,000</option><option value="15000">¥15,000</option><option value="20000">¥20,000</option><option value="30000">¥30,000</option><option value="40000">¥40,000</option></select></label><label><span>Show only saved plans</span><input type="checkbox" id="saved-only"></label></div>
-<p class="muted">Saved selections are stored in this browser only, not synced to your Setu account. These are reusable ideas, not scheduled trips.</p><p id="status" role="status" aria-live="polite"></p><div id="results"></div>
+<div class="controls"><label>Destination or pass<input type="search" id="query" placeholder="e.g. Hakone, 日光"></label><label>Duration<select id="duration"><option value="">Any duration</option></select></label><label>Maximum budget<select id="budget"><option value="">Any budget</option><option value="5000">¥5,000</option><option value="10000">¥10,000</option><option value="15000">¥15,000</option><option value="20000">¥20,000</option><option value="30000">¥30,000</option><option value="40000">¥40,000</option></select></label><label><span>Show only saved plans</span><input type="checkbox" id="saved-only"></label><button id="reset" type="button">Clear filters</button></div>
+<p class="muted">Saved selections are stored in this browser only, not synced to your Setu account. These are reusable ideas, not scheduled trips.</p><p id="status" role="status" aria-live="polite"></p><p id="count" role="status" aria-live="polite"></p><div id="results"></div><nav class="pagination" aria-label="Trip result pages" id="pages" hidden><button id="previous" type="button">← Previous</button><span id="page-number"></span><button id="next" type="button">Next →</button></nav>
 </main>
 <script type="application/json" id="catalog">[{"id":"hakone","name":"Hakone","pass":"箱根フリーパス / Hakone Freepass","source":"https://www.odakyu.jp/english/passes/hakone/","note":"Two- or three-calendar-day pass; regular Odakyu return from Shinjuku on the Shinjuku version. Romancecar supplement, museums and unlisted transport extra.","plans":[{"id":"hakone-1d","days":1,"budget":{"transport":8100,"lodging":0,"food":1400,"extras":1000},"total":10500,"itinerary":["Early departure; Hakone-Yumoto → Gora → Sounzan → Owakudani → Togendai → Lake Ashi ship → Moto-Hakone → return. Prioritize the ship and ropeway; shrine only if time permits."]},{"id":"hakone-2d","days":2,"budget":{"transport":8100,"lodging":4500,"food":3000,"extras":1000},"total":16600,"itinerary":["Hakone-Yumoto, mountain train, Gora; hostel and optional onsen.","Cable car, Owakudani, ropeway, Lake Ashi ship, Hakone Shrine and return."]},{"id":"hakone-3d","days":3,"budget":{"transport":8500,"lodging":9000,"food":4500,"extras":1500},"total":23500,"itinerary":["Hakone-Yumoto and Gora; check in.","Owakudani, ropeway, Lake Ashi ship and shrine.","Lakeside or Sengokuhara; return."]}]},{"id":"nikko","name":"Nikko","pass":"まるごと日光東武フリーパス / Tobu Nikko area pass","source":"https://www.tobu.co.jp/","note":"Verify the chosen pass variant, origin, bus zones and seasonal services. Shrine and waterfall admission may be extra.","plans":[{"id":"nikko-1d","days":1,"budget":{"transport":6500,"lodging":0,"food":1500,"extras":1000},"total":9000,"itinerary":["Tobu train; Toshogu area and Shinkyo; return."]},{"id":"nikko-2d","days":2,"budget":{"transport":6500,"lodging":4500,"food":3000,"extras":1000},"total":15000,"itinerary":["Shinkyo and shrine district; overnight near Nikko.","Lake Chuzenji and Kegon Falls; return."]},{"id":"nikko-3d","days":3,"budget":{"transport":6500,"lodging":9000,"food":4500,"extras":2000},"total":22000,"itinerary":["Shrine district and town.","Lake Chuzenji and Kegon Falls.","Yumoto Onsen area if buses and conditions permit; return."]}]},{"id":"enoshima","name":"Enoshima–Kamakura","pass":"江の島・鎌倉フリーパス","source":"https://www.odakyu.jp/","note":"Check pass validity; overnight version budgets separate transport for the second day. Attraction admission extra.","plans":[{"id":"enoshima-1d","days":1,"budget":{"transport":2500,"lodging":0,"food":1500,"extras":500},"total":4500,"itinerary":["Enoshima island, Enoden, Hase and Kamakura; return."]},{"id":"enoshima-2d","days":2,"budget":{"transport":3500,"lodging":4500,"food":2500,"extras":500},"total":11000,"itinerary":["Enoshima and coastline.","Kamakura temples and Hase; return."]}]},{"id":"chichibu","name":"Chichibu–Nagatoro","pass":"秩父漫遊きっぷ / Seibu Chichibu excursion ticket","source":"https://www.seiburailway.jp/","note":"Verify benefit choice and validity. Nagatoro railway, river boats and extra local fares may not be covered.","plans":[{"id":"chichibu-1d","days":1,"budget":{"transport":3000,"lodging":0,"food":1500,"extras":500},"total":5000,"itinerary":["Chichibu Shrine and Nagatoro riverside; return."]},{"id":"chichibu-2d","days":2,"budget":{"transport":4000,"lodging":4500,"food":2500,"extras":1000},"total":12000,"itinerary":["Chichibu town and shrine; overnight.","Nagatoro and riverside; return."]}]},{"id":"misaki","name":"Misaki–Jogashima","pass":"みさきまぐろきっぷ / Misaki Maguro Ticket","source":"https://www.keikyu.co.jp/","note":"Check included meal/activity and bus coverage. Second-day transport is separately budgeted.","plans":[{"id":"misaki-1d","days":1,"budget":{"transport":4000,"lodging":0,"food":500,"extras":500},"total":5000,"itinerary":["Misaki port, included meal if eligible, Jogashima coast and return."]},{"id":"misaki-2d","days":2,"budget":{"transport":4500,"lodging":4500,"food":2000,"extras":1000},"total":12000,"itinerary":["Misaki port, meal and coastal walk.","Jogashima and Miura area; return."]}]},{"id":"oyama","name":"Tanzawa–Oyama","pass":"丹沢・大山フリーパス A","source":"https://www.odakyu.jp/","note":"A-type includes designated cable car rides; check current scope, weather and trail status. No hiking after dark.","plans":[{"id":"oyama-1d","days":1,"budget":{"transport":3000,"lodging":0,"food":1500,"extras":500},"total":5000,"itinerary":["Isehara, Oyama cable car, Afuri Shrine lower shrine; return."]}]},{"id":"fuji-hakone","name":"Fuji–Hakone","pass":"富士箱根パス / Fuji Hakone Pass","source":"https://www.odakyu.jp/","note":"Verify origin, eligibility, covered buses and inter-area transfers before purchase; some transfers may be extra.","plans":[{"id":"fuji-hakone-3d","days":3,"budget":{"transport":10500,"lodging":9000,"food":4500,"extras":2000},"total":26000,"itinerary":["Hakone mountain train and Gora.","Ropeway, Lake Ashi ship; transfer toward Fuji area only if verified.","Lake Kawaguchi; return via verified route."]}]},{"id":"wide","name":"JR Tokyo Wide Pass tour","pass":"JR TOKYO Wide Pass","source":"https://www.jreast.co.jp/multi/en/","note":"Check foreign-passport eligibility, service coverage, seat reservations and current validity. Local non-JR travel may cost extra.","plans":[{"id":"wide-3d","days":3,"budget":{"transport":17500,"lodging":9000,"food":4500,"extras":1000},"total":32000,"itinerary":["Karuizawa day exploration.","Nikko town or another covered destination.","Echigo-Yuzawa town; return."]}]}]</script>
 <script>
@@ -20,13 +22,73 @@
 const catalog=JSON.parse(document.getElementById('catalog').textContent);
 const key='setu.trip-library.saved.v1';
 const ids=new Set(catalog.flatMap(g=>g.plans.map(p=>p.id)));
-const status=document.getElementById('status'), results=document.getElementById('results'), duration=document.getElementById('duration'), budget=document.getElementById('budget'), only=document.getElementById('saved-only');
-const money=n=>'¥'+n.toLocaleString('ja-JP');
-let saved=new Set(),storageReady=true;
-try{const raw=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(raw))throw Error('Invalid saved library');saved=new Set(raw.filter(x=>ids.has(x)));}catch(e){storageReady=false;status.textContent='Saved selections could not be read; saving disabled to protect existing data.';}
+const byId=id=>document.getElementById(id);
+const status=byId('status'),results=byId('results'),duration=byId('duration'),budget=byId('budget'),only=byId('saved-only'),query=byId('query'),count=byId('count'),pages=byId('pages'),previous=byId('previous'),next=byId('next'),pageNumber=byId('page-number');
+const money=n=>'¥'+n.toLocaleString('ja-JP'), pageSize=5;
+let saved=new Set(),storageReady=true,page=0;
+function readSaved(){
+  const raw=JSON.parse(localStorage.getItem(key)??'[]');
+  if(!Array.isArray(raw)||raw.some(id=>typeof id!=='string'||!id.trim()))throw Error('Invalid saved library');
+  // Keep IDs from a newer catalog instead of silently deleting them.
+  return new Set(raw);
+}
+function refreshSaved(){
+  try{saved=readSaved();storageReady=true;return true;}
+  catch(e){storageReady=false;status.textContent='Saved selections could not be read; saving disabled to protect existing data.';return false;}
+}
+refreshSaved();
 function el(tag,value,cls){const e=document.createElement(tag);if(value!==undefined)e.textContent=value;if(cls)e.className=cls;return e;}
 for(const d of [...new Set(catalog.flatMap(g=>g.plans.map(p=>p.days)))].sort((a,b)=>a-b)){const o=el('option',d+' day'+(d===1?'':'s'));o.value=d;duration.append(o);}
-function toggle(p,button){const next=new Set(saved);if(next.has(p.id))next.delete(p.id);else next.add(p.id);try{localStorage.setItem(key,JSON.stringify([...next]));saved=next;status.textContent=(saved.has(p.id)?'Saved: ':'Removed: ')+p.days+'-day plan';if(only.checked)render();else{button.textContent=saved.has(p.id)?'Saved · remove':'Save plan';button.setAttribute('aria-pressed',String(saved.has(p.id)));}}catch(e){status.textContent='Save failed; previous saved selections retained.';}}
-function render(){results.replaceChildren();let count=0;for(const g of catalog){const plans=g.plans.filter(p=>(!duration.value||p.days===Number(duration.value))&&(!budget.value||p.total<=Number(budget.value))&&(!only.checked||saved.has(p.id)));if(!plans.length)continue;count+=plans.length;const group=el('section',undefined,'group');group.append(el('h2',g.name),el('p',g.pass),el('p',g.note,'muted'));const source=el('a','Official operator information ↗');source.href=g.source;source.target='_blank';source.rel='noopener noreferrer';group.append(source);const grid=el('div',undefined,'options');for(const p of plans){const card=el('article',undefined,'plan');card.append(el('h3',p.days+' day'+(p.days===1?'':'s')+' · '+(p.days-1)+' night'+(p.days===2?'':'s')),el('div',money(p.total),'amount'),el('small','Estimated total per person'));const dl=el('dl');for(const [label,val] of Object.entries(p.budget)){dl.append(el('dt',label[0].toUpperCase()+label.slice(1)),el('dd',money(val)));}card.append(dl);const detail=el('details');detail.append(el('summary','Day-by-day itinerary'));const list=el('ol');for(const s of p.itinerary)list.append(el('li',s));detail.append(list);card.append(detail);const button=el('button',saved.has(p.id)?'Saved · remove':'Save plan');button.type='button';button.disabled=!storageReady;button.setAttribute('aria-pressed',String(saved.has(p.id)));button.setAttribute('aria-label',(g.name+' '+p.days+' day plan'));button.addEventListener('click',()=>toggle(p,button));card.append(button);grid.append(card);}group.append(grid);results.append(group);}if(!count)results.append(el('p','No plans match these filters. Try a different duration or budget.'));}
-for(const field of [duration,budget,only])field.addEventListener('change',render);render();
+function toggle(p){
+  if(!ids.has(p.id)||!refreshSaved()){render();return;}
+  const updated=new Set(saved);
+  if(updated.has(p.id))updated.delete(p.id);else updated.add(p.id);
+  try{
+    localStorage.setItem(key,JSON.stringify([...updated]));
+    saved=updated;
+    status.textContent=(saved.has(p.id)?'Saved: ':'Removed: ')+p.days+'-day plan';
+  }catch(e){status.textContent='Save failed; previous saved selections retained.';}
+  render(p.id);
+}
+function render(focusId){
+  const term=query.value.trim().normalize('NFKC').toLocaleLowerCase();
+  const matched=catalog.map(g=>({g,plans:g.plans.filter(p=>
+    (!term||[g.name,g.pass,g.id].join(' ').normalize('NFKC').toLocaleLowerCase().includes(term))&&
+    (!duration.value||p.days===Number(duration.value))&&
+    (!budget.value||p.total<=Number(budget.value))&&(!only.checked||saved.has(p.id))
+  )})).filter(item=>item.plans.length);
+  const total=matched.reduce((n,item)=>n+item.plans.length,0);
+  const totalPages=Math.max(1,Math.ceil(matched.length/pageSize));
+  page=Math.max(0,Math.min(page,totalPages-1));
+  count.textContent=total+' trip version'+(total===1?'':'s')+' across '+matched.length+' destination'+(matched.length===1?'':'s')+' · '+[...saved].filter(id=>ids.has(id)).length+' saved';
+  results.replaceChildren();
+  pages.hidden=totalPages<=1;previous.disabled=page===0;next.disabled=page===totalPages-1;
+  pageNumber.textContent='Page '+(page+1)+' of '+totalPages;
+  for(const {g,plans} of matched.slice(page*pageSize,(page+1)*pageSize)){
+    const group=el('section',undefined,'group');
+    group.append(el('h2',g.name),el('p',g.pass),el('p',g.note,'muted'));
+    const source=el('a','Official operator information ↗');source.href=g.source;source.target='_blank';source.rel='noopener noreferrer';group.append(source);
+    const grid=el('div',undefined,'options');
+    for(const p of plans){
+      const card=el('article',undefined,'plan');
+      card.append(el('h3',p.days+' day'+(p.days===1?'':'s')+' · '+(p.days-1)+' night'+(p.days===2?'':'s')),el('div',money(p.total),'amount'),el('small','Estimated total per person'));
+      const dl=el('dl');for(const [label,val] of Object.entries(p.budget))dl.append(el('dt',label[0].toUpperCase()+label.slice(1)),el('dd',money(val)));
+      card.append(dl);
+      const detail=el('details');detail.append(el('summary','Day-by-day itinerary'));const list=el('ol');for(const day of p.itinerary)list.append(el('li',day));detail.append(list);card.append(detail);
+      const button=el('button',saved.has(p.id)?'Saved · remove':'Save plan');button.id='save-'+p.id;button.type='button';button.disabled=!storageReady;button.setAttribute('aria-pressed',String(saved.has(p.id)));button.setAttribute('aria-label',g.name+' '+p.days+' day plan');button.addEventListener('click',()=>toggle(p));card.append(button);grid.append(card);
+    }
+    group.append(grid);results.append(group);
+  }
+  if(!total)results.append(el('p','No plans match these filters. Try a different destination, duration or budget.'));
+  if(focusId)(byId('save-'+focusId)||only).focus();
+}
+function resetPage(){page=0;render();}
+for(const field of [duration,budget,only])field.addEventListener('change',resetPage);
+query.addEventListener('input',resetPage);
+byId('reset').addEventListener('click',()=>{query.value='';duration.value='';budget.value='';only.checked=false;resetPage();query.focus();});
+previous.addEventListener('click',()=>{page--;render();});
+next.addEventListener('click',()=>{page++;render();});
+window.addEventListener('storage',event=>{if(event.key===key||event.key===null){if(refreshSaved())status.textContent='Saved selections refreshed from another tab.';render();}});
+window.addEventListener('pageshow',()=>{refreshSaved();render();});
+render();
 </script></body></html>
