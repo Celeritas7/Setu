@@ -151,6 +151,12 @@ link in `source_url` (places to eat). When you have a Google Maps link for a pla
 this repo has no copy. Always deploy with `supabase functions deploy setu-map-link --no-verify-jwt`: Supabase's gateway check only
 knows the old, revoked JWT secret, and the function's own `auth.getUser()` check keeps it signed-in only (v7, 2026-11-04).
 
+### Login screen (N1)
+
+Part of `index.html`, not a separate page, so Google's redirect address stays the same. `loginOn` / `appOn` in `renderVals` decide which shows:
+login when nobody is signed in and `setu_guest` (localStorage) isn't true. While a stored `setu_auth` session is being checked the app shows, so
+login never flashes. `applyUser` handles every auth change; signing out clears the account's rows from memory. Tests: `tests/login-screen.test.mjs`.
+
 ### Save where I am
 
 Home → Right now → **+ Save where I am** takes a fresh high-accuracy phone fix and saves it with `geo_source 'manual'` and

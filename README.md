@@ -11,8 +11,13 @@ Day trips, places to eat and long trips. Prototype.
 
 Both are self-contained; no build step.
 
+## Login screen
+On first open (and after signing out) Setu shows its own login screen: **Sign in with Google** or **Continue as guest**. The guest choice is
+remembered in this browser until you sign in. A saved session opens the app directly. The header chip (**● Signed in**, or **Account** on
+sub-pages) opens ☰, where **Sign out** is; for a guest the chip opens the login screen. The long-trip planner keeps its own button for now (N4).
+
 ## Data
-- **Signed in** (header → Sign in, Google, hub user): trips, bags and rules save to the hub Supabase (`setu_*` tables). ¥→₹ and climate come from the hub.
+- **Signed in** (login screen, Google, hub user): trips, bags and rules save to the hub Supabase (`setu_*` tables). ¥→₹ and climate come from the hub.
   Home page places to eat (`setu_food_notes` → `cost_management_shops` → `akatsuki_places`) and day trips (`setu_day_trips`) load from and save to the hub too. Rows with `added_by = 'claude'` show "Added by Claude".
   Hubs (`setu_hubs` + `setu_spots`): areas worth a visit with the shops in them, a street map (Leaflet + OpenStreetMap) and the saved restaurants nearby. Home → Hubs, or Map → globe with Places and Friends (from Contlas `contacts`) layers.
 - **Signed out:** everything is saved in this browser only.

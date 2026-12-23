@@ -155,10 +155,10 @@ returning-user Home both make sense; every existing tool stays reachable.
 **Keep:** the current Google sign-in, guest access, saved trips, plans, research and every feature's behaviour. No real-data
 edits, sign-in changes, merges, deploys or spending without the user's OK. One PR per phase.
 
-- [ ] N0 · Clickable preview with sample data (`docs/previews/navigation-n0.html`, also a private Claude page): signed-out
+- [x] N0 · Clickable preview with sample data (`docs/previews/navigation-n0.html`, also a private Claude page): signed-out
       screen, new-user and returning-user Home, four tabs, ☰ with Tools, and a checklist of the phone checks. Review on the
       phone before N1. The live app is unchanged.
-- [ ] N1 · Sign in or continue as guest: a first-open screen with a large "Sign in with Google" and "Continue as guest";
+- [x] N1 · Sign in or continue as guest: a first-open screen with a large "Sign in with Google" and "Continue as guest";
       the header's green HUB button becomes a plain "Signed in" chip, a guest sees "Guest · Sign in". Same sign-in method.
 - [ ] N2 · Four bottom tabs: **Home · Explore · Eat · My Plan**. Explore = Prefectures → hubs → places, the map, Browse
       suggestions, day-trip ideas. Eat = places to eat, Find a place to sit, Go eat this week. My Plan = planned days, want
