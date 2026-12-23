@@ -143,3 +143,33 @@ Separate from the four research prompts. Detailed contract, audit and acceptance
 - [ ] **R4 · Approved cloud persistence:** code/native/API/release validation merged #40/#44/#45/#46; permission-repair verification merged #47 (`1d88752`). Local browser fixes merged #48 (`53f2bb4`): **13 real-browser checks**, phone overflow and stale preview/approval controls; its **368-check** baseline is recorded in `docs/research-r4-browser-validation.md`. The verified six-grant repair stays complete and must not be repeated. Original comparison-input linkage and relevant Auth/recovery evidence still need the existing workflow's final results. Next: reconcile those results and seek exact separate R4 installation approval under `docs/research-r4-release-plan.md`. Migration is unapplied; release writes stay disabled; full hosted/device acceptance remains pending. No repeat full restore or automatic production change.
 
 Each phase gets a reviewable PR. R1 preview is not a completed persisted import. No automatic merge or deployment.
+
+## Phase N — Navigation refresh (agreed 2026-12-20 in Weekly Focus; planned 2026-12-23)
+
+**Why:** sign-in is hard to find, and Home is a long scroll. A signed-in Home measured about 3 phone screens (2,685 px at
+400 px wide) even with 3 hubs, with Prefectures 1.6 screens down; tools (Research Import, Next places, ChatGPT prompts) sit
+above your own plans. Signed out, Home shows no hubs or plans and only a small SIGN IN button.
+**Phone checks (from the Weekly Focus note):** on first open I can tell how to sign in or continue as a guest; from Home I
+reach Explore, Eat or My Plan in one tap; I can reopen a saved trip without scrolling through prefectures; the empty and
+returning-user Home both make sense; every existing tool stays reachable.
+**Keep:** the current Google sign-in, guest access, saved trips, plans, research and every feature's behaviour. No real-data
+edits, sign-in changes, merges, deploys or spending without the user's OK. One PR per phase.
+
+- [ ] N0 · Clickable preview with sample data (`docs/previews/navigation-n0.html`, also a private Claude page): signed-out
+      screen, new-user and returning-user Home, four tabs, ☰ with Tools, and a checklist of the phone checks. Review on the
+      phone before N1. The live app is unchanged.
+- [ ] N1 · Sign in or continue as guest: a first-open screen with a large "Sign in with Google" and "Continue as guest";
+      the header's green HUB button becomes a plain "Signed in" chip, a guest sees "Guest · Sign in". Same sign-in method.
+- [ ] N2 · Four bottom tabs: **Home · Explore · Eat · My Plan**. Explore = Prefectures → hubs → places, the map, Browse
+      suggestions, day-trip ideas. Eat = places to eat, Find a place to sit, Go eat this week. My Plan = planned days, want
+      to visit, day trips, long trips, Trip library, Trip session. ☰ keeps Sick-day mode, the account and Tools.
+- [ ] N3 · Simpler Home (about 1–1.5 screens): Continue planning (next planned day or an active trip), Right now, Browse
+      count, four shortcuts. Research Import, Research cloud, Next places and the Prompt Library move to ☰ → Tools with plain
+      names ("Import research", "What's next nearby"). Day-trip ideas move to Explore.
+- [ ] N4 · One header and back link on every page (Trip library, Trip session, Prompt Library, research pages, the long-trip
+      planner: today "← Setu", "← Setu Home", "← HOME"), one sign-in state across them, and browser tests for each phone check.
+
+**After N:** the long-trip planner's phases from the same Weekly Focus entry: 3 · a saved trip that anchors the planner and
+persists; 4 · live fares, schedules and weather; 5 · alerts that reach you (email or push); 6 · a trip log of real costs and
+times. Smaller items: Pune halt toggle, Chipi's four-days-a-week schedule, sending one suitcase ahead. (The planner already
+fits a 400 px screen without sideways scrolling; it is long, about 4,100 px.)
