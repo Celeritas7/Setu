@@ -544,7 +544,7 @@ test('map picks transfer intact into the merged budget-aware draft and survive H
   const draft=h.app.state.od, view=h.app.renderVals();
   assert.match(view.odTotals,/2 stops/); assert.match(view.odTotals,/750/); assert.match(view.odTotals,/1 unknown/i);
   assert.match(view.odBudgetNote,/transport|travel/i);
-  view.back(); assert.equal(h.app.state.screen,'home');
+  assert.equal(view.showBack,false,'My Plan is a tab'); view.tab_home(); assert.equal(h.app.state.screen,'home');
   h.app.renderVals().goMap(); await h.flush();
   assert.equal(h.app.state.screen,'map'); assert.equal(h.app.state.mv.scope,'all');
   assert.equal(h.app.state.od,draft,'returning to Map must not replace an unsaved budget-aware day');

@@ -160,7 +160,7 @@ edits, sign-in changes, merges, deploys or spending without the user's OK. One P
       phone before N1. The live app is unchanged.
 - [x] N1 · Sign in or continue as guest: a first-open screen with a large "Sign in with Google" and "Continue as guest";
       the header's green HUB button becomes a plain "Signed in" chip, a guest sees "Guest · Sign in". Same sign-in method.
-- [ ] N2 · Four bottom tabs: **Home · Explore · Eat · My Plan**. Explore = Prefectures → hubs → places, the map, Browse
+- [x] N2 · Four bottom tabs: **Home · Explore · Eat · My Plan**. Explore = Prefectures → hubs → places, the map, Browse
       suggestions, day-trip ideas. Eat = places to eat, Find a place to sit, Go eat this week. My Plan = planned days, want
       to visit, day trips, long trips, Trip library, Trip session. ☰ keeps Sick-day mode, the account and Tools.
 - [ ] N3 · Simpler Home (about 1–1.5 screens): Continue planning (next planned day or an active trip), Right now, Browse

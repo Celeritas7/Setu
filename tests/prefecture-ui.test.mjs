@@ -95,7 +95,7 @@ test('opening a hub and returning to its sibling hubs keeps the prefecture conte
   assert.equal(app.state.screen,'hub'); assert.equal(app.state.hubId,'s-1');
   const v=app.renderVals(); assert.match(v.hbPrefectureCrumb,/Saitama/);
   v.hbSiblingHubs();
-  assert.equal(app.state.screen,'home'); assert.equal(app.state.homePrefecture,'saitama');
+  assert.equal(app.state.screen,'explore'); assert.equal(app.state.homePrefecture,'saitama');
   assert.equal(app.renderVals().homeInPrefecture,true);
 });
 
