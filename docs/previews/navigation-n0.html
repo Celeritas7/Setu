@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setu navigation preview</title>
+<meta name="claude:search" content="A clickable phone preview of a travel planner's new navigation, filled with sample data. You switch between a signed-out welcome screen, a new user's Home and a returning user's Home, and move between four bottom tabs: Home, Explore, Eat and My Plan. It uses bold condensed capitals, black and yellow on warm grey, with thick-bordered cards, and keeps a checklist of acceptance checks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#E8E6E0,#151514);--card:light-dark(#fff,#211f1c);--ink:light-dark(#111,#EDEAE3);--sub:light-dark(#5f5b54,#ADA79C);
+  --line:light-dark(#111,#EDEAE3);--soft:light-dark(#DAD6CE,#3a3732);--bar:#111;--barink:#fff;--acc:#E8A000;--go:#067A4E;--warn:light-dark(#FFF5DB,#3a2e10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2,h3,.c{font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.02em;margin:0;line-height:1.05}
+h1{font-size:44px}h2{font-size:26px}h3{font-size:21px}
+.app{max-width:440px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);position:relative}
+.pv{background:var(--acc);color:#111;padding:8px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13.5px}
+.pv b{font-family:'Barlow Condensed',sans-serif;font-size:15px;text-transform:uppercase;margin-right:auto}
+.seg{display:flex;border:2px solid #111;border-radius:0}
+.seg button{padding:6px 9px;font-size:13px;font-weight:600;min-height:36px}
+.seg button[aria-pressed=true]{background:#111;color:var(--acc)}
+.pvb{border:2px solid #111;padding:6px 9px;font-weight:600;font-size:13px;min-height:36px}
+header{background:var(--bar);color:var(--barink);display:flex;align-items:center;gap:10px;padding:12px 16px;position:sticky;top:0;z-index:5}
+header .logo{font-size:30px;margin-right:auto}
+.chip{font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:14px;padding:6px 10px;border:2px solid currentColor;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.chip.in{color:#7CE0B4}.chip.guest{color:var(--acc)}
+.burger{font-size:28px;line-height:1;min-width:44px;min-height:44px;text-align:center}
+main{flex:1;padding:18px 16px 110px;display:flex;flex-direction:column;gap:16px}
+.date{font-family:'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);font-size:14px}
+.search{border:3px solid var(--line);background:var(--card);padding:12px 14px;color:var(--sub);font-size:16px}
+.card{border:3px solid var(--line);background:var(--card);padding:14px 16px;display:flex;flex-direction:column;gap:6px;width:100%}
+.card.left{border-left-width:10px}.card.go{border-left-color:var(--go)}.card.acc{border-left-color:var(--acc)}
+.card.dark{background:#111;color:#fff;border-color:light-dark(#111,#EDEAE3)}.card.dark .sub{color:#c9c4ba}
+.sub{color:var(--sub);font-size:14.5px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.k{font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{border:3px solid var(--line);background:var(--card);padding:12px;min-height:84px;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.tile .c{font-size:18px}
+.list{border:3px solid var(--line);background:var(--card)}
+.list>button,.list>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;width:100%;border-top:1px solid var(--soft);min-height:56px}
+.list>:first-child{border-top:0}
+.tag{font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:12px;border:2px solid var(--line);padding:1px 7px;white-space:nowrap}
+.tag.y{background:var(--acc);border-color:var(--acc);color:#111}
+.btn{font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:17px;border:3px solid var(--line);padding:12px 16px;text-align:center;min-height:50px;width:100%}
+.btn.pri{background:#111;color:#fff;border-color:#111}.btn.yel{background:var(--acc);border-color:var(--acc);color:#111}
+.crumb{display:flex;gap:6px;flex-wrap:wrap;font-size:14px;color:var(--sub)}
+.crumb button{text-decoration:underline;min-height:32px}
+.tabs2{display:flex;gap:6px;flex-wrap:wrap}
+.tabs2 button{border:2px solid var(--line);padding:6px 12px;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:14px;min-height:40px}
+.tabs2 button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+nav.tb{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;background:var(--bar);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));z-index:6;padding-bottom:env(safe-area-inset-bottom)}
+nav.tb button{color:#c9c4ba;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px 10px;min-height:60px;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;border-top:4px solid transparent}
+nav.tb button[aria-current=page]{color:var(--acc);border-top-color:var(--acc)}
+nav.tb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2}
+.welcome{flex:1;display:flex;flex-direction:column;gap:16px;padding:28px 18px 32px;background:#111;color:#fff}
+.welcome .logo{font-size:64px;color:var(--acc)}
+.welcome p{margin:0;color:#d9d4ca}
+.welcome .btn{border-color:#fff;color:#fff}.welcome .btn.yel{color:#111;border-color:var(--acc)}
+.g{width:22px;height:22px;background:#fff;border-radius:50%;display:inline-grid;place-items:center;color:#111;font:700 14px Barlow;margin-right:8px;vertical-align:-4px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.two div{border:2px solid #4a463f;padding:10px;font-size:14px;color:#d9d4ca}
+.two strong{display:block;color:#fff;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:16px}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:10;display:none}
+.sheet.on{display:block}
+.sheet>div{position:absolute;right:0;top:0;bottom:0;width:min(330px,88vw);background:var(--bg);border-left:3px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:12px;overflow-y:auto}
+.sheet.chk>div{left:0;right:0;top:auto;width:auto;max-width:440px;margin:0 auto;max-height:80vh;border-left:0;border-top:3px solid var(--line)}
+.chkl label{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--soft);font-size:15px}
+.chkl input{width:22px;height:22px;flex:none;accent-color:#111;margin-top:2px}
+.card.sw{flex-direction:row;justify-content:space-between;align-items:center;gap:10px}
+.sw .tag{min-width:48px;text-align:center}
+.note{font-size:13px;color:var(--sub)}
+.stub{border:3px dashed var(--line);padding:16px;background:var(--card)}
+@media(prefers-reduced-motion:no-preference){.card,.tile,.list>button{transition:transform .08s}.card:active,.tile:active,.list>button:active{transform:translateY(1px)}}
+</style>
+</head>
+<body>
+<div class="app" id="app"><noscript>This preview needs JavaScript.</noscript></div>
+<script>
+{
+const P = {   // sample data only
+  next: { day: 'Sat 26 Dec', area: 'Warabi', stops: 3, wx: '☀ Dry · 8–14 °C', cost: '~¥1,600 / person + 1 unknown' },
+  prefs: [
+    { n: 'Saitama', hubs: [
+      { n: 'Warabi', to: 4, places: [['Warabi Shrine', 'Sight'], ['Test Cafe', 'Café · sit long'], ['Chuo Park benches', 'Sit long · outdoors'], ['Yaoko Warabi', 'Grocery']] },
+      { n: 'Musashi-Urawa', to: 6, places: [['Musashi-Urawa Library', 'Sit long · covered'], ['Bessho-numa Park', 'Sight · benches'], ['Saizeriya', 'Eat · drink bar']] },
+      { n: 'Urawa', to: 5, places: [['Tsuki Shrine', 'Sight'], ['Urawa Parco food court', 'Eat · covered']] },
+      { n: 'Kita-Urawa', to: 3, places: [['Kita-Urawa Park', 'Sit long · outdoors']] },
+      { n: 'Omiya', to: 7, places: [['Hikawa Shrine', 'Sight'], ['Omiya Park', 'Sit long · outdoors']] } ] },
+    { n: 'Tokyo', hubs: [
+      { n: 'Kichijoji', to: 4, places: [['Inokashira Park', 'Sit long · outdoors'], ['Camera shop row', 'Shops']] },
+      { n: 'Ebisu', to: 2, places: [['Yebisu Garden Place', 'Sight · covered']] } ] },
+    { n: 'Kanagawa', hubs: [{ n: 'Yokohama Chinatown', to: 3, places: [['Kanteibyo', 'Sight']] }] } ],
+  eatTry: [['Test Cafe', 'Warabi · café · ~¥800'], ['Saizeriya', 'Musashi-Urawa · ~¥700'], ['Noodle bar Hiro', 'Urawa · no beef dishes flagged'], ['Bakery Komugi', 'Kita-Urawa · takeaway']],
+  eatDone: [['Curry house Ganga', 'Omiya · ★★★★ · go back'], ['Udon Kanda', 'Warabi · ★★★']],
+  days: [['Sat 26 Dec', 'Warabi · 3 stops · ☀ dry'], ['Sun 10 Jan', 'Kamakura · day trip · forecast from 26 Dec']],
+  want: [['Warabi', 4], ['Musashi-Urawa', 6], ['Kichijoji', 4], ['Other places', 2]],
+  long: 'Malvan, Hong Kong, Mainland China, Taiwan, Philippines',
+  ideas: [['Kamakura', 'Kanagawa · ~1 h', 'Temple valleys; shirasu-don'], ['Hakone', 'Kanagawa · ~1 h 30 m', 'Clear Fuji views and onsen'], ['Chichibu', 'Saitama · ~1 h 20 m', 'Night festival month']],
+  checks: ['On first open I can tell how to sign in or continue as a guest', 'From Home I reach Explore, Eat or My Plan in one tap', 'I can reopen a saved trip without scrolling through prefectures', 'The empty (new user) and returning-user Home both make sense', 'Every existing tool is still reachable (☰ → Tools and the tabs)'] };
+const ICON = { home: '<path d="M3 11l9-7 9 7v9H5v-9"/><path d="M10 20v-6h4v6"/>', explore: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>', eat: '<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M9 4v4M12 3v5M15 4v4"/>', plan: '<rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/>' };
+const S = { mode: 'returning', tab: 'home', pref: null, hub: null, eat: 'try', stub: null, menu: false, chk: false, sick: false, done: {} };
+try { Object.assign(S.done, JSON.parse(localStorage.getItem('setu-n0-checks') || '{}')); } catch (e) {}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const go = o => { Object.assign(S, o); draw(); window.scrollTo(0, 0); };
+const signedIn = () => S.mode !== 'out' && S.mode !== 'guest';
+const card = (cls, inner, act) => `<button class="card ${cls}" data-a="${act}">${inner}</button>`;
+const list = rows => `<div class="list">${rows.map(([a, b, act, t]) => `<button data-a="${act || ''}"><span><span class="c" style="font-size:19px">${esc(a)}</span><br><span class="sub">${esc(b)}</span></span>${t ? `<span class="tag">${esc(t)}</span>` : '<span aria-hidden="true">→</span>'}</button>`).join('')}</div>`;
+const stub = (name, where) => `stub:${name}|${where}`;
+
+function home() {
+  const d = `<div><div class="date">Wednesday 23 December</div><h1>Where to?</h1></div><div class="search" role="search">A place, a food, a country — e.g. onsen, ramen</div>`;
+  if (S.mode === 'new' || S.mode === 'guest') return d + `
+    ${S.mode === 'guest' ? `<div class="card left acc"><span class="k">Guest</span><span>Saved in this browser only. <button style="text-decoration:underline;font-weight:600" data-a="out">Sign in</button> to keep places and plans on every device.</span></div>` : ''}
+    <h2>Start here</h2>
+    ${list([['1 · Pick an area', 'Prefecture → area hub → places', 'tab:explore'], ['2 · Save a place to eat', 'Or a café to sit in for a while', 'tab:eat'], ['3 · Plan a day', 'Pick a date and an area; Setu suggests stops', 'tab:plan']])}
+    <div class="grid">${tiles()}</div>
+    <h2>Day-trip idea for December</h2>
+    ${card('', `<span class="sub">${esc(P.ideas[0][1])}</span><span class="c" style="font-size:26px">${esc(P.ideas[0][0])}</span><span class="sub">${esc(P.ideas[0][2])}</span>`, stub('Day trip page', 'Explore → Day-trip ideas'))}`;
+  return d + `
+    ${card('left go', `<span class="k">Continue planning</span><div class="row"><span class="c" style="font-size:26px">${P.next.day} · ${P.next.area}</span><span aria-hidden="true">→</span></div><span class="sub">${P.next.stops} stops · ${P.next.wx} · ${P.next.cost}</span>`, stub('Planned day', 'My Plan → Planned days'))}
+    ${card('dark', `<div class="row"><span class="k">Right now</span><span class="sub">Near Warabi (last stay)</span></div><span>2 saved places open now · 1 place to sit</span>`, stub('Right now', 'Home'))}
+    <div class="grid">${tiles()}</div>
+    ${card('left acc', `<div class="row"><span class="c" style="font-size:20px">Browse suggestions</span><span class="tag y">14 new</span></div><span class="sub">Places Claude found, waiting for Add or Not for me</span>`, stub('Browse suggestions', 'Explore and Home'))}`;
+}
+function tiles() {
+  return [['Find a place to sit', 'Cafés · 90-minute check', stub('Find a place to sit', 'Eat and Home')], ['Plan a day', 'Date + area → stops', stub('Plan a day', 'My Plan')], ['Map', 'Near me · DAY OFF', stub('Map', 'Explore')], ['Long trips', '5 trips', stub('Long-trip planner', 'My Plan')]]
+    .map(([t, s, a]) => `<button class="tile" data-a="${a}"><span class="c">${t}</span><span class="sub">${s}</span></button>`).join('');
+}
+function explore() {
+  const pref = P.prefs.find(p => p.n === S.pref), hub = pref && pref.hubs.find(h => h.n === S.hub);
+  const crumb = `<div class="crumb"><button data-a="pref:">Prefectures</button>${pref ? ` / <button data-a="pref:${esc(pref.n)}">${esc(pref.n)}</button>` : ''}${hub ? ` / <span>${esc(hub.n)}</span>` : ''}</div>`;
+  if (hub) return crumb + `<h1>${esc(hub.n)}</h1><span class="sub">${hub.to} places to visit · sample</span>
+    <div class="tabs2"><button aria-pressed="true">Places</button><button data-a="${stub('Sit long with food · 90 min', 'Hub page')}">Sit long</button><button data-a="${stub('Eat nearby', 'Hub page')}">Eat nearby</button><button data-a="${stub('Hub map', 'Hub page')}">Map</button></div>
+    ${list(hub.places.map(([n, k]) => [n, k, stub(n, 'Hub page → place card'), 'Open']))}<button class="btn" data-a="${stub('Search this area', 'Hub page')}">Search this area</button>`;
+  if (pref) return crumb + `<h1>${esc(pref.n)}</h1>${list(pref.hubs.map(h => [h.n, h.to + ' places to visit', 'hub:' + h.n]))}<p class="note">Five area hubs per page, as today.</p>`;
+  return `<h1>Explore</h1><div class="tabs2"><button data-a="${stub('Map', 'Explore')}">Map</button><button data-a="${stub('Browse suggestions', 'Explore')}">Browse · 14</button><button data-a="${stub('Near me', 'Explore → Map')}">Near me</button></div>
+    <h2>Prefectures</h2>${list(P.prefs.map(p => [p.n, p.hubs.length + ' area hub' + (p.hubs.length > 1 ? 's' : '') + ' · ' + p.hubs.reduce((a, h) => a + h.to, 0) + ' places to visit', 'pref:' + p.n]))}
+    <h2>Day-trip ideas</h2>${list(P.ideas.map(([n, w, t]) => [n, w + ' · ' + t, stub(n + ' day trip', 'Explore → Day-trip ideas')]))}`;
+}
+function eat() {
+  const rows = S.eat === 'try' ? P.eatTry : P.eatDone;
+  return `<div class="row"><h1>Eat</h1><button class="tag" data-a="${stub('Add a place', 'Eat')}" style="min-height:40px">+ Add a place</button></div>
+    ${card('left go', `<div class="row"><span class="c" style="font-size:22px">Find a place to sit</span><span aria-hidden="true">→</span></div><span class="sub">Cafés and seating · recorded prices · 90-minute stay check</span>`, stub('Find a place to sit', 'Eat'))}
+    ${card('dark', `<span class="k">Go eat this week</span><span class="c" style="font-size:26px">Test Cafe</span><span class="sub">Saved 83 days ago</span>`, stub('Go eat this week', 'Eat'))}
+    <div class="tabs2"><button data-a="eat:try" aria-pressed="${S.eat === 'try'}">To try ${P.eatTry.length}</button><button data-a="eat:done" aria-pressed="${S.eat === 'done'}">Reviewed ${P.eatDone.length}</button></div>
+    ${list(rows.map(([n, s]) => [n, s, stub(n, 'Eat → place page'), S.eat === 'try' ? 'Review' : 'Open']))}`;
+}
+function plan() {
+  return `<div class="row"><h1>My Plan</h1><button class="tag y" data-a="${stub('Plan a day', 'My Plan')}" style="min-height:40px">+ Plan a day</button></div>
+    <h2>Planned days</h2>${list(P.days.map(([d, s]) => [d, s, stub(d + ' plan', 'My Plan → Planned days'), 'Planned']))}
+    <h2>Trips</h2>${list([['Long trips', P.long, stub('Long-trip planner', 'My Plan → Trips')], ['Trip library', 'Ready-made 1–3 day plans with budgets', stub('Trip library', 'My Plan → Trips')], ['Trip session', 'Start a trip and record your stops', stub('Trip session', 'My Plan → Trips')]])}
+    <h2>Want to visit</h2>${list(P.want.map(([a, n]) => [a, n + ' places · pick an area to see five at a time', stub(a + ' · want to visit', 'My Plan → Want to visit')]))}`;
+}
+function welcome() {
+  return `<section class="welcome"><div class="logo c">Setu</div><h1 style="color:#fff">Day trips, places to eat and longer trips</h1>
+    <p>Plan days out in your areas, keep the places you want to try, and get ready for trips abroad.</p>
+    <button class="btn yel" data-a="mode:returning"><span class="g">G</span>Sign in with Google</button>
+    <button class="btn" data-a="mode:guest">Continue as guest</button>
+    <div class="two"><div><strong>Signed in</strong>Places, plans and trips saved to your account, on every device.</div><div><strong>Guest</strong>Everything works; saved in this browser only.</div></div>
+    <p class="note" style="color:#9c978e">Preview: the buttons only switch the sample view. The real app keeps its current Google sign-in.</p></section>`;
+}
+function stubView() {
+  const [name, where] = S.stub.split('|');
+  return `<button class="crumb" data-a="back" style="text-decoration:underline;min-height:40px">← Back</button><h1>${esc(name)}</h1>
+    <div class="stub"><p style="margin:0 0 8px"><strong>In the app, this opens the existing screen, unchanged.</strong></p><p class="sub" style="margin:0">New place: ${esc(where)}. The preview only checks that you can find it.</p></div>`;
+}
+function menu() {
+  return `<div class="sheet ${S.menu ? 'on' : ''}" data-a="menu:0"><div data-stop="1"><div class="row"><h2>Menu</h2><button class="burger" data-a="menu:0" aria-label="Close menu">×</button></div>
+    <div class="card"><span class="k">Account</span><span>${signedIn() ? 'Signed in with Google' : 'Guest · saved in this browser'}</span>${signedIn() ? '' : '<button class="btn yel" data-a="out">Sign in</button>'}</div>
+    <button class="card sw" data-a="sick"><span><span class="c" style="font-size:19px">Sick-day mode</span><br><span class="sub">Show soft-food places when unwell</span></span><span class="tag ${S.sick ? 'y' : ''}">${S.sick ? 'On' : 'Off'}</span></button>
+    <h3>Tools</h3>${list([['Import research', 'Check a research file before adding it', stub('Research import', '☰ → Tools')], ['Research cloud', 'Review and sync imported research', stub('Research cloud', '☰ → Tools')], ["What's next nearby", 'Compare up to five next places (preview)', stub('Next places', '☰ → Tools')], ['Prompt library', 'Trip-planning prompts for ChatGPT', stub('Prompt library', '☰ → Tools')]])}
+    <p class="note">The tabs cover everything else: Explore (map, browse, hubs), Eat, My Plan (days, trips).</p></div></div>`;
+}
+function checks() {
+  const n = P.checks.filter((_, i) => S.done[i]).length;
+  return `<div class="sheet chk ${S.chk ? 'on' : ''}" data-a="chk:0"><div data-stop="1"><div class="row"><h2>Phone checks · ${n}/${P.checks.length}</h2><button class="burger" data-a="chk:0" aria-label="Close checks">×</button></div>
+    <div class="chkl">${P.checks.map((c, i) => `<label><input type="checkbox" id="chk${i}" data-i="${i}" ${S.done[i] ? 'checked' : ''}><span>${esc(c)}</span></label>`).join('')}</div>
+    <p class="note">From the Weekly Focus note (20 Dec). Ticks stay in this browser only.</p></div></div>`;
+}
+function draw() {
+  const bar = `<div class="pv"><b>Preview · sample data</b><div class="seg" role="group" aria-label="Who is looking">${[['out', 'Signed out'], ['new', 'New user'], ['returning', 'Returning']].map(([m, l]) => `<button data-a="mode:${m}" aria-pressed="${S.mode === m || (m === 'out' && S.mode === 'out')}">${l}</button>`).join('')}</div><button class="pvb" data-a="chk:1">Checks</button></div>`;
+  if (S.mode === 'out') { document.getElementById('app').innerHTML = bar + welcome() + checks(); return; }
+  const head = `<header><span class="logo c">Setu</span>${signedIn() ? '<span class="chip in" title="Signed in with Google">● Signed in</span>' : '<button class="chip guest" data-a="out">Guest · Sign in</button>'}<button class="burger" data-a="menu:1" aria-label="Open menu">☰</button></header>`;
+  const body = S.stub ? stubView() : { home, explore, eat, plan }[S.tab]();
+  const tabs = `<nav class="tb" aria-label="Main">${[['home', 'Home'], ['explore', 'Explore'], ['eat', 'Eat'], ['plan', 'My Plan']].map(([t, l]) => `<button data-a="tab:${t}" ${S.tab === t && !S.stub ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[t]}</svg>${l}</button>`).join('')}</nav>`;
+  document.getElementById('app').innerHTML = bar + head + `<main>${body}</main>` + tabs + menu() + checks();
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-a]'); if (!t) return;
+  if (t.dataset.stop) return;
+  const [k, ...r] = t.dataset.a.split(':'), v = r.join(':');
+  if (e.target.closest('[data-stop]') && !e.target.closest('[data-stop] [data-a]')) return;
+  if (k === 'tab') go({ tab: v, stub: null, pref: v === 'explore' && S.tab === 'explore' ? null : S.pref, hub: v === 'explore' && S.tab === 'explore' ? null : S.hub, menu: false });
+  else if (k === 'mode') go({ mode: v, tab: 'home', stub: null, pref: null, hub: null, menu: false });
+  else if (k === 'out') go({ mode: 'out', menu: false });
+  else if (k === 'pref') go({ pref: v || null, hub: null });
+  else if (k === 'hub') go({ hub: v });
+  else if (k === 'eat') go({ eat: v });
+  else if (k === 'stub') go({ stub: v, menu: false });
+  else if (k === 'back') go({ stub: null });
+  else if (k === 'menu') { S.menu = v === '1'; draw(); }
+  else if (k === 'chk') { S.chk = v === '1'; draw(); }
+  else if (k === 'sick') { S.sick = !S.sick; draw(); }
+});
+document.addEventListener('change', e => {
+  const i = e.target.dataset && e.target.dataset.i; if (i == null) return;
+  S.done[i] = e.target.checked; try { localStorage.setItem('setu-n0-checks', JSON.stringify(S.done)); } catch (x) {}
+  draw();
+});
+window.claude?.hot?.snapshot?.(() => ({ mode: S.mode, tab: S.tab, pref: S.pref, hub: S.hub, eat: S.eat }));
+const start = d => { Object.assign(S, d || {}); draw(); };
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
