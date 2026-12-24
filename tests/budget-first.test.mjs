@@ -388,7 +388,7 @@ const missingReferenceDay = () => ({id:'saved-day',rev:1,date:'2026-11-21',hubId
 test('saved-day and home summaries count raw references, including unresolved unknown prices', () => {
   const {app} = fixture({outings:[missingReferenceDay()]});
   const v = app.renderVals();
-  for (const text of [v.pdList[0].sub,v.hpSub]) {
+  for (const text of [v.pdList[0].sub,v.hmPlanSub]) {
     assert.match(text,/4 stops/);
     assert.match(text,/500/);
     assert.match(text,/2 unknown/i);

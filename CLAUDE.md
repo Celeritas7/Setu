@@ -161,7 +161,9 @@ login never flashes. `applyUser` handles every auth change; signing out clears t
 
 Screens `home`, `explore`, `food` (Eat) and `plan` are tab roots with no Back button. In `renderVals`, `TAB_OF` says which tab a deeper screen
 lights and `backMap` where Back goes: pass `from:s.screen` when opening one. Home and Explore share the `<!-- HOME -->` container; each block has
-its own flag (`hm…` / `ex…`). Keep the `<!-- search results -->` marker inside the Home-only part: the outer page inserts the prompt button there.
+its own flag (`hm…` / `ex…`).
+Home (N3) stays short: `cont` in `renderVals` picks its one planning card, `readActiveTrip()` looks read-only at the Trip session page's IndexedDB.
+Nothing on Home may replace an open day draft (`od`). New tools go in ☰ → Tools, not on Home. Tests: `tests/home.test.mjs`.
 The bar is z-index 1100, above Leaflet. Tests: `tests/tabs.test.mjs`.
 
 ### Save where I am

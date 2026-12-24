@@ -6,7 +6,7 @@ This is the first usable part of L1: a read-only, evidence-aware preview of exis
 
 ## Use in the app
 
-1. Open **Home → Next places · Preview**, or the same entry in **☰**.
+1. Open **☰ → What’s next nearby**.
 2. Choose a **Current stop or station hub** and area. A selected map place or area is offered when it is available in the current account. This is a manual starting point, not a GPS fix or evidence of a visit.
 3. Expand **Time, budget & weather**. Choose an optional date and Japan-local start time, planned stay, per-stop budget and straight-line search distance. Rain/quiet/rest preferences affect the preview. **Use today & now** explicitly fills the check time. On phones these settings start collapsed so candidates are easier to reach.
 4. Select **Update preview**. Editing a setting clears the previous results until it is applied. Inspect up to five cards, their source details and Google Maps links. **All matching candidates** pages through the rest in fives; **Excluded by these checks** explains omissions. Fewer than five remain fewer.

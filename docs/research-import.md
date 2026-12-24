@@ -13,7 +13,7 @@ R1/R2 are the import preparation portion of K4/L5. It does not depend on the L1 
 
 ## Validator and preview (R1)
 
-1. Open Setu Home and wait for saved places to load. Select **Research Import** on Home or in the menu.
+1. Open Setu Home and wait for saved places to load. Select **☰ → Import research**.
 2. Choose a research handoff `.json` file, or expand **Or paste JSON** and select **Validate & preview pasted JSON**.
 3. Read field errors or the candidate/hub counts. Filter by hub or name and browse five candidates per page. Expand possible matches for saved-versus-research comparisons and expand complete candidate evidence for all original fields.
 4. Select **Download review JSON** to save the full research document plus the dry-run comparison. R1 exports have all decisions pending. R2 exports include explicit review decisions and proposals. Keep the original handoff JSON for subsequent imports. The review export has the format `setu_research_preview`, so it cannot be mistaken for a fresh research handoff.
@@ -177,7 +177,7 @@ The [25 November release proposal](research-r4-release-plan.md), merged in #46 (
 
 ### Online workflow after separate enablement
 
-1. Save/review locally as in R3. From Research Import choose **Research cloud (online)**, or use Setu's menu **Research cloud · Review and sync**. The panel uses the same `window.setu.sb` and sign-in; it starts no second auth/broadcast client. Nothing uploads automatically.
+1. Save/review locally as in R3. From Research Import choose **Research cloud (online)**, or use Setu's **☰ → Research cloud**. The panel uses the same `window.setu.sb` and sign-in; it starts no second auth/broadcast client. Nothing uploads automatically.
 2. Choose a destination. By default the batch backs up the complete workspace. Optionally select publishing of approved suggestions and selected research merges. **Preview cloud batch** loads the current cloud revision and, for publishing, fresh paged comparison/identity data. A failed or truncated read blocks publication; missing matches are not proof of a new place.
 3. Read new/reused counts, five suggestion details at a time, original evidence and selected merge facts. Cloud-only research versions are retained. Changed decisions for matching report IDs are explicitly listed before the local values replace them. Diverged base drafts or incompatible supplement histories block upload; restore a cloud backup and review selective merges locally instead. A prior complete cloud workspace is retained as a recovery checkpoint.
 4. Confirm the displayed signed-in account and reviewed batch, then **Upload reviewed batch**. Local reviews are browser-scoped, so no account owns them until this explicit upload. Changing accounts clears the preview; changes to local storage invalidate it. A changed cloud revision/target blocks the transaction and requires fresh review.

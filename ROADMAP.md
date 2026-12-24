@@ -163,7 +163,7 @@ edits, sign-in changes, merges, deploys or spending without the user's OK. One P
 - [x] N2 · Four bottom tabs: **Home · Explore · Eat · My Plan**. Explore = Prefectures → hubs → places, the map, Browse
       suggestions, day-trip ideas. Eat = places to eat, Find a place to sit, Go eat this week. My Plan = planned days, want
       to visit, day trips, long trips, Trip library, Trip session. ☰ keeps Sick-day mode, the account and Tools.
-- [ ] N3 · Simpler Home (about 1–1.5 screens): Continue planning (next planned day or an active trip), Right now, Browse
+- [x] N3 · Simpler Home (about 1–1.5 screens): Continue planning (next planned day or an active trip), Right now, Browse
       count, four shortcuts. Research Import, Research cloud, Next places and the Prompt Library move to ☰ → Tools with plain
       names ("Import research", "What's next nearby"). Day-trip ideas move to Explore.
 - [ ] N4 · One header and back link on every page (Trip library, Trip session, Prompt Library, research pages, the long-trip

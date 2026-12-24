@@ -7,7 +7,7 @@ Day trips, places to eat and long trips. Prototype.
 ## Files
 - `index.html`: home page (search, day trips, places to eat, long trips).
 - `Setu.dc.html`: the long-trip planner (fare year, carriers, route lab, last mile, climate, rules). Opened from Home → Long trips.
-- `prompt-library.html`: reusable destination-research prompts, reachable from Home and ☰. The editable source text is `data/travel-prompt-templates.js`.
+- `prompt-library.html`: reusable destination-research prompts, reachable from ☰ → Tools. The editable source text is `data/travel-prompt-templates.js`.
 
 Both are self-contained; no build step.
 
@@ -18,12 +18,12 @@ sub-pages) opens ☰, where **Sign out** is; for a guest the chip opens the logi
 
 ## Tabs
 **Home · Explore · Eat · My Plan** stay at the bottom of every screen (hidden on the login screen and in full-screen Browse).
-- **Home:** search, tools, the next planned day, Find a place to sit, Browse, Right now.
+- **Home:** search, a trip in progress on this device, one **Continue planning** card (an unsaved day, else the nearest planned day or day trip), Right now, four shortcuts and Browse. A new user sees **Start here** instead.
 - **Explore:** Prefectures → area hubs → places, the map, Browse, theme chips, day-trip ideas.
 - **Eat:** places to eat, Find a place to sit, Go eat this week.
 - **My Plan:** planned days, your day trips, long trips, Trip library, Trip session, want to visit.
 
-☰ has the account, Sick-day mode, the tools and shortcuts to deeper screens. Tapping Explore again returns to all prefectures.
+☰ has the account, Sick-day mode, shortcuts, and **Tools**: Import research, Research cloud, What’s next nearby, Prompt library. Tapping Explore again returns to all prefectures.
 
 ## Data
 - **Signed in** (login screen, Google, hub user): trips, bags and rules save to the hub Supabase (`setu_*` tables). ¥→₹ and climate come from the hub.
@@ -37,7 +37,7 @@ Replace both HTML files with a new export and commit. Pages redeploys in about a
 
 ## Nearby map
 
-**Home / ☰ → Next places · Preview** compares up to five accepted saved places from a manually selected stop, with optional Japan-time opening, stay, budget, rain and quiet/rest checks. On phones expand **Time, budget & weather**. Unknown prices and travel stay unknown; estimates, minimum orders and source dates remain separate. All cards still need route and return verification, and no safe leave-by time is supplied. The preview changes no plan, visit or review. See [the L1A guide and remaining safety work](docs/live-trip-l1-preview.md).
+**☰ → What’s next nearby** compares up to five accepted saved places from a manually selected stop, with optional Japan-time opening, stay, budget, rain and quiet/rest checks. On phones expand **Time, budget & weather**. Unknown prices and travel stay unknown; estimates, minimum orders and source dates remain separate. All cards still need route and return verification, and no safe leave-by time is supplied. The preview changes no plan, visit or review. See [the L1A guide and remaining safety work](docs/live-trip-l1-preview.md).
 
 Open **☰ → Map → Near me** and allow location. Nearby saved places and suggestions are sorted by distance, five at a time.
 **Filters** adjusts distance and type. **DAY OFF** opens trip-planning mode: all saved DAY OFF destinations, all regions, no radius limit. It clears inherited nearby/type filters, stops GPS following and fits the destination pins. **All DAY OFF destinations** restores this view after narrowing your search.
@@ -49,7 +49,7 @@ Run the bundled-runtime regression checks with `node --test tests/*.test.mjs` (N
 
 ## Prompt Library — trip-planning templates
 
-Open **Home → Plan a place with ChatGPT** or **☰ → Prompt Library**. Enter a destination, starting station, date (optional) and travel style, then select one of four steps: discover places, verify transport, construct a flexible itinerary, or collect live reviews. **Copy prompt** produces text with those fields filled in; **Open new ChatGPT chat** opens ChatGPT, where you paste and send the copied text, ideally inside your Travel project. Setu does **not** auto-submit to your personal ChatGPT account.
+Open **☰ → Prompt library**. Enter a destination, starting station, date (optional) and travel style, then select one of four steps: discover places, verify transport, construct a flexible itinerary, or collect live reviews. **Copy prompt** produces text with those fields filled in; **Open new ChatGPT chat** opens ChatGPT, where you paste and send the copied text, ideally inside your Travel project. Setu does **not** auto-submit to your personal ChatGPT account.
 
 Shared templates are maintained in one file: `data/travel-prompt-templates.js`. Update its text and revision in a reviewed code change; on subsequent visits the library requests the current catalog (with a cache-busting URL). It retains the most recent successful catalog in local browser storage to use if offline. **Edit template** saves an optional *personal browser-only override* and labels it separately; **Restore latest Setu version** removes that override. Browser edits are not synchronized across devices or to Supabase, and the catalog never rewrites saved trips, reviews, or personal experience tags. See [`docs/prompt-library.md`](docs/prompt-library.md).
 
@@ -95,7 +95,7 @@ opening a PR. The long-trip `Setu.dc.html` app and integration bootstrap are unc
 
 ## Research Import — R1–R3 merged, R4 prepared
 
-**Home → Research Import** (also in ☰) opens the local research validator and dry-run preview. Upload or paste a
+**☰ → Import research** opens the local research validator and dry-run preview. Upload or paste a
 `setu_research_handoff` v1.0.0 JSON for any destination. See field errors, hub counts, five candidate cards at a time,
 possible existing-place matches and saved-versus-research differences. **Download review JSON** preserves the complete
 research and pending comparison. Reopen from Home to refresh the snapshot of already loaded saved places.
