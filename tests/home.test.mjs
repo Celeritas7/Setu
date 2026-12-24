@@ -78,3 +78,14 @@ test('an active trip on this device is shown; finished or missing ones are not',
   assert.equal((await run({id:'trips', payload:[{state:'finished', stops:[{name:'Old'}]}]})).vals().hmTripOn, false);
   const none = await run(undefined); assert.equal(none.vals().hmTripOn, false); assert.equal(none.calls.opened, 0, 'never creates the database');
 });
+
+test('the menu covers the whole screen and locks the page behind it', () => {
+  assert.match(template, /\.setu-menu\{position:fixed;inset:0;[^}]*overflow-y:auto/);
+  assert.match(template, /html\.setu-lock\{overflow:hidden\}/);
+  const {app, vals} = open();
+  app.syncMenuLock(); // no classList in this fake document: must not throw
+  const lock = app.constructor.prototype.syncMenuLock.toString();
+  assert.match(lock, /setu-lock/); assert.match(app.constructor.prototype.componentDidUpdate.toString(), /syncMenuLock/);
+  vals().toggleMenu(); assert.equal(vals().menuOpen, true);
+  vals().tab_eat(); assert.equal(vals().menuOpen, false);
+});

@@ -164,7 +164,7 @@ lights and `backMap` where Back goes: pass `from:s.screen` when opening one. Hom
 its own flag (`hm…` / `ex…`).
 Home (N3) stays short: `cont` in `renderVals` picks its one planning card, `readActiveTrip()` looks read-only at the Trip session page's IndexedDB.
 Nothing on Home may replace an open day draft (`od`). New tools go in ☰ → Tools, not on Home. Tests: `tests/home.test.mjs`.
-The bar is z-index 1100, above Leaflet. Tests: `tests/tabs.test.mjs`.
+The bar is z-index 1100, above Leaflet. The ☰ menu is a full-screen panel (z-index 1050, `html.setu-lock` stops the page behind it). Tests: `tests/tabs.test.mjs`.
 
 ### Save where I am
 
