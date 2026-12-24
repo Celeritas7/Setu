@@ -16,6 +16,15 @@ On first open (and after signing out) Setu shows its own login screen: **Sign in
 remembered in this browser until you sign in. A saved session opens the app directly. The header chip (**● Signed in**, or **Account** on
 sub-pages) opens ☰, where **Sign out** is; for a guest the chip opens the login screen. The long-trip planner keeps its own button for now (N4).
 
+## Tabs
+**Home · Explore · Eat · My Plan** stay at the bottom of every screen (hidden on the login screen and in full-screen Browse).
+- **Home:** search, tools, the next planned day, Find a place to sit, Browse, Right now.
+- **Explore:** Prefectures → area hubs → places, the map, Browse, theme chips, day-trip ideas.
+- **Eat:** places to eat, Find a place to sit, Go eat this week.
+- **My Plan:** planned days, your day trips, long trips, Trip library, Trip session, want to visit.
+
+☰ has the account, Sick-day mode, the tools and shortcuts to deeper screens. Tapping Explore again returns to all prefectures.
+
 ## Data
 - **Signed in** (login screen, Google, hub user): trips, bags and rules save to the hub Supabase (`setu_*` tables). ¥→₹ and climate come from the hub.
   Home page places to eat (`setu_food_notes` → `cost_management_shops` → `akatsuki_places`) and day trips (`setu_day_trips`) load from and save to the hub too. Rows with `added_by = 'claude'` show "Added by Claude".
@@ -46,7 +55,7 @@ Shared templates are maintained in one file: `data/travel-prompt-templates.js`. 
 
 ## Prefecture navigation and seating finder
 
-Home now starts with **Prefectures → Area hubs → Places**, including when a theme is selected. Choose a prefecture to reveal its hubs, search within it, and browse five hubs per page. The hub page has a prefecture breadcrumb and an **Area hubs** return button.
+The **Explore** tab starts with **Prefectures → Area hubs → Places**, including when a theme is selected. Choose a prefecture to reveal its hubs, search within it, and browse five hubs per page. The hub page has a prefecture breadcrumb and an **Area hubs** return button.
 
 **My plan → Plan a day** uses dependent prefecture and hub selectors instead of a wall of area buttons. Changing the area keeps the date, existing stops and unsaved settings. **Want to visit** also requires a prefecture and hub selection and shows five places per page, rather than rendering every saved place at once.
 

@@ -157,6 +157,13 @@ Part of `index.html`, not a separate page, so Google's redirect address stays th
 login when nobody is signed in and `setu_guest` (localStorage) isn't true. While a stored `setu_auth` session is being checked the app shows, so
 login never flashes. `applyUser` handles every auth change; signing out clears the account's rows from memory. Tests: `tests/login-screen.test.mjs`.
 
+### Tabs (N2)
+
+Screens `home`, `explore`, `food` (Eat) and `plan` are tab roots with no Back button. In `renderVals`, `TAB_OF` says which tab a deeper screen
+lights and `backMap` where Back goes: pass `from:s.screen` when opening one. Home and Explore share the `<!-- HOME -->` container; each block has
+its own flag (`hm…` / `ex…`). Keep the `<!-- search results -->` marker inside the Home-only part: the outer page inserts the prompt button there.
+The bar is z-index 1100, above Leaflet. Tests: `tests/tabs.test.mjs`.
+
 ### Save where I am
 
 Home → Right now → **+ Save where I am** takes a fresh high-accuracy phone fix and saves it with `geo_source 'manual'` and
