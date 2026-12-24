@@ -77,7 +77,7 @@ test('home shortcut and navigation menu open the finder without creating a draft
     assert.ok(h.scrolls.length); assertNoWrites(h);
   }
   const home=template.slice(template.indexOf('<!-- HOME -->'),template.indexOf('<!-- SEATING FINDER:'));
-  assert.match(home,/<button[^>]+class="area-shortcut"[^>]+sc-camel-on-click="\{\{ openSitFinder \}\}"/);
+  assert.match(home,/<button[^>]+class="hm-tile"[^>]+sc-camel-on-click="\{\{ openSitFinder \}\}"/);
 });
 
 test('finder starts on the selected home prefecture but never selects a hub or shows all places', () => {

@@ -46,16 +46,15 @@ test('editing source text updates generated prompts with no UI code changes', ()
   assert.doesNotMatch(renderPrompt(body, values), /Cluster places/);
 });
 
-test('new page is linked in unpacked Home and menu; existing bundle stays parseable', () => {
+test('Prompt library is linked once, in the ☰ tools; existing bundle stays parseable', () => {
   const page = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const library = readFileSync(new URL('../prompt-library.html', import.meta.url), 'utf8');
   const template = JSON.parse(page.match(/<script type="__bundler\/template">([\s\S]*?)<\/script>/)[1]);
   const manifest = JSON.parse(page.match(/<script type="__bundler\/manifest">\s*([\s\S]*?)<\/script>/)[1]);
-  assert.ok(template.includes('        <!-- search results -->'));
-  assert.ok(template.includes('        <sc-for list="{{ menuLinks }}"'));
+  assert.equal(template.split('href="prompt-library.html"').length - 1, 1);
+  const menu = template.slice(template.indexOf('{{ menuOpen }}'), template.indexOf('<!-- HOME -->'));
+  assert.ok(menu.includes('href="prompt-library.html"'));
   assert.ok(Object.keys(manifest).length > 0);
-  assert.match(page, /promptMenuLink/);
-  assert.match(page, /promptHomeLink/);
   assert.match(library, /id="prompt-preview"/);
   assert.match(library, /data\/travel-prompt-templates\.js|js\/prompt-library\.js/);
 });

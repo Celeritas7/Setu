@@ -97,7 +97,7 @@ test('signed-in previews use only the matching identity-bound snapshot; signed-o
   h.app.state={...h.app.state,user:null,foods:[place('local')]};assert.deepEqual(Array.from(h.app.nextPlacesData().data.records,x=>x.key),['food:local']);assert.deepEqual(h.writes,[]);assert.deepEqual(h.requests,[]);
 });
 test('Home/menu use the actual callback; the preview suppresses map following without changing map mode',()=>{
-  const h=appHarness();assert.equal((template.match(/sc-camel-on-click="\{\{ openNextPlaces \}\}"/g)||[]).length,2);
+  const h=appHarness();assert.equal((template.match(/sc-camel-on-click="\{\{ openNextPlaces \}\}"/g)||[]).length,1,'only in ☰ → Tools');
   assert.equal(typeof h.app.renderVals().openNextPlaces,'function');h.app.state={...h.app.state,screen:'map',mv:{...h.app.state.mv,scope:'near'}};
   h.app.nextPlacesOpen=true;assert.equal(h.app.mapLocationActive(),false);assert.equal(h.app.state.mv.scope,'near');
 });
