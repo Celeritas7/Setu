@@ -34,11 +34,11 @@ test('37 candidates and seven hubs survive real file upload, autosave, idempoten
   assert.deepEqual((await local.inspectInput((await download(second.page)).toString())).research,data);assert.equal((await records(second.page))[0].payload.catalog.places.length,1);
 });
 
-test('actual worker control, all nine cache files and saved decisions survive offline new-tab reopening and normal reload',async()=>{
+test('actual worker control, all cache files and saved decisions survive offline new-tab reopening and normal reload',async()=>{
   const data=fictionalResearch({count:3}),{page,context}=await h.open();await prepared(page,data);await ready(page);
   const outside=await context.newPage();await outside.goto(h.origin+'/Setu/index.html');assert.equal(await outside.evaluate(()=>navigator.serviceWorker.controller),null);
   const keys=await page.evaluate(async()=>{const k=(await caches.keys()).find(x=>x.startsWith('setu-research-import-'));return (await (await caches.open(k)).keys()).map(x=>new URL(x.url).pathname);});
-  assert.equal(keys.length,9);assert.deepEqual(keys.slice().sort(),importerAssets.map(x=>'/Setu/'+x).sort());
+  assert.equal(keys.length,12);assert.deepEqual(keys.slice().sort(),importerAssets.map(x=>'/Setu/'+x).sort());
   await context.setOffline(true);const offline=await context.newPage();await offline.goto(h.url);await offline.locator('#storage-status').filter({hasText:'Local storage ready'}).waitFor();await resume(offline);
   assert.match(await offline.locator('#summary').innerText(),/1 pending · 1 accepted suggestions · 1 skipped/);assert.deepEqual((await local.inspectInput((await download(offline)).toString())).research,data);
   await offline.reload();await resume(offline);assert.equal((await records(offline))[0].payload.catalog.places.length,1);

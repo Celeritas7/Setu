@@ -166,6 +166,14 @@ Home (N3) stays short: `cont` in `renderVals` picks its one planning card, `read
 Nothing on Home may replace an open day draft (`od`). New tools go in ☰ → Tools, not on Home. Tests: `tests/home.test.mjs`.
 The bar is z-index 1100, above Leaflet. The ☰ menu is a full-screen panel (z-index 1050, `html.setu-lock` stops the page behind it). Tests: `tests/tabs.test.mjs`.
 
+### Shared header (N4)
+
+`trip-library`, `trip-session`, `prompt-library` and `research-import` use `css/setu-header.css` + `js/setu-header.js`; `index.html` and `Setu.dc.html`
+carry the same look inline, so change all three together. Back goes to where a page lives: `index.html#plan` (My Plan) or Home. `openFromLink()` in
+`index.html` reads `#home #explore #eat #plan #account #login`; `setu.return` (sessionStorage) brings you back after signing in. The header files are in
+the offline list of `research-import-sw.js`: change its `VERSION` and the one in `js/research-offline.js` together. Tests: `tests/shared-header.test.mjs`.
+`Setu.dc.html` does not save trips to the account: its `onAuth` hook runs before `setu-hub.js` loads. Enabling it uploads the browser's trips; ask first.
+
 ### Save where I am
 
 Home → Right now → **+ Save where I am** takes a fresh high-accuracy phone fix and saves it with `geo_source 'manual'` and

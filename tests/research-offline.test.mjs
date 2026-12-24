@@ -22,7 +22,7 @@ function worker() {
 test('research shell precaches local assets and only retires its own old cache',async()=>{
   const w=worker();await w.lifecycle('install');await w.lifecycle('activate');
   for(const url of w.entries.keys())assert.ok(fs.existsSync(new URL('../'+new URL(url).pathname.replace('/Setu/',''),import.meta.url)));
-  assert.equal(w.entries.size,9);assert.deepEqual(w.deleted,['setu-research-import-%2FSetu%2F-old']);
+  assert.equal(w.entries.size,12);assert.deepEqual(w.deleted,['setu-research-import-%2FSetu%2F-old']);
 });
 test('offline navigation/assets fall back to cache while research JSON and other apps stay outside the handler',async()=>{
   const w=worker();await w.lifecycle('install');w.offline();
@@ -61,5 +61,5 @@ test('offline verification detects evicted files and explicit setup repairs the 
 test('failed repair preserves an existing cache and cannot advertise missing files as ready',async()=>{
   const w=worker();await w.lifecycle('install');w.entries.delete('https://example.org/Setu/js/research-local.js');w.cacheError();
   assert.equal((await w.message('SETU_RESEARCH_OFFLINE_PREPARE')).ready,false);
-  assert.equal(w.entries.size,8);
+  assert.equal(w.entries.size,11);
 });
