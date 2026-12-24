@@ -3,16 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; form-action 'none'; base-uri 'none'">
   <title>Trip session · Setu</title>
   <link rel="stylesheet" href="css/research-import.css">
+  <link rel="stylesheet" href="css/setu-header.css">
+  <script defer src="js/setu-header.js"></script>
   <script defer src="js/research-storage.js"></script>
   <script defer src="js/trip-note-drafts.js"></script>
   <script defer src="js/trip-draft-validation.js"></script>
   <script defer src="js/trip-session.js"></script>
 </head>
 <body>
-<header><a href="index.html">← Setu Home</a></header>
+<header class="setu-header"><div class="sh-in"><a class="sh-back" href="index.html#plan">← My Plan</a><a class="sh-logo" href="index.html">SETU</a><span class="sh-page">Trip session</span><a class="sh-account" href="index.html#login">Sign in</a></div></header>
 <main>
   <h1>Trip session</h1>
   <p>Record your stops manually in this browser profile. Times are shown in Japan time.</p>

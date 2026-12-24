@@ -166,8 +166,10 @@ edits, sign-in changes, merges, deploys or spending without the user's OK. One P
 - [x] N3 · Simpler Home (about 1–1.5 screens): Continue planning (next planned day or an active trip), Right now, Browse
       count, four shortcuts. Research Import, Research cloud, Next places and the Prompt Library move to ☰ → Tools with plain
       names ("Import research", "What's next nearby"). Day-trip ideas move to Explore.
-- [ ] N4 · One header and back link on every page (Trip library, Trip session, Prompt Library, research pages, the long-trip
+- [x] N4 · One header and back link on every page (Trip library, Trip session, Prompt Library, research pages, the long-trip
       planner: today "← Setu", "← Setu Home", "← HOME"), one sign-in state across them, and browser tests for each phone check.
+
+- [ ] N5 · Long trips save to the account: fix the planner's late sign-in hook so its existing save/load code runs. The first sync uploads this browser's trips to an empty account; needs the user's OK (found in N4).
 
 **After N:** the long-trip planner's phases from the same Weekly Focus entry: 3 · a saved trip that anchors the planner and
 persists; 4 · live fares, schedules and weather; 5 · alerts that reach you (email or push); 6 · a trip log of real costs and

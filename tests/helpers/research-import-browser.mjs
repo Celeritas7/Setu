@@ -5,7 +5,8 @@ import {chromium} from 'playwright-core';
 import {verifiedChrome} from './research-browser-binary.mjs';
 import {research,copy} from './research-cloud-fixture.mjs';
 
-export const importerAssets=['research-import.html','css/research-import.css','js/research-import-schema.js','js/research-import.js','js/research-local.js','js/research-storage.js','js/research-offline.js','js/research-import-ui.js','icons/icon-192.png'];
+export const importerAssets=['research-import.html','css/research-import.css','js/research-import-schema.js','js/research-import.js','js/research-local.js','js/research-storage.js','js/research-offline.js','js/research-import-ui.js','icons/icon-192.png',
+  'css/setu-header.css','js/setu-header.js','fonts/barlow-condensed-700.woff2'];
 export function fictionalResearch({region='A',count=37}={}){
   const data=research(),base=copy(data.places[0]),sizes=count===37?[13,4,4,5,5,5,1]:[count];
   data.destination.name_ja='架空の研究先 '+region;data.hubs=sizes.map((_,i)=>({id:'hub-'+(i+1),name_ja:'架空の拠点 '+region+' '+(i+1)}));
@@ -34,7 +35,7 @@ export async function freshImporterBrowser(){
           const text=source.toString();assert.match(text,/const VERSION = '[^']+';/);
           body=text.replace(/const VERSION = '[^']+';/,"const VERSION = '"+control.version+"';");
         }
-        const type=path.endsWith('.html')?'text/html':path.endsWith('.css')?'text/css':path.endsWith('.png')?'image/png':'text/javascript';
+        const type=path.endsWith('.html')?'text/html':path.endsWith('.css')?'text/css':path.endsWith('.png')?'image/png':path.endsWith('.woff2')?'font/woff2':'text/javascript';
         res.writeHead(200,{'content-type':type,'cache-control':'no-store','content-security-policy':"connect-src 'self'; frame-src 'none'; object-src 'none'"});res.end(body);
       };
       if(control.stall&&assets.has(path)){held.add(send);res.once('close',()=>held.delete(send));return;}
