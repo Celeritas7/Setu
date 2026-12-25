@@ -26,7 +26,7 @@ sub-pages) opens ☰, where **Sign out** is; for a guest the chip opens the logi
 ☰ has the account, Sick-day mode, shortcuts, and **Tools**: Import research, Research cloud, What’s next nearby, Prompt library. Tapping Explore again returns to all prefectures.
 
 ## Data
-- **Signed in** (login screen, Google, hub user): places, days and day trips save to the hub Supabase (`setu_*` tables). **Long trips do not yet:** `Setu.dc.html` has code to save trips, bags and rules and to read ¥→₹ and climate, but it looks for the sign-in before that code has loaded, so it has never run. They stay in this browser.
+- **Signed in** (login screen, Google, hub user): places, days and day trips save to the hub Supabase (`setu_*` tables). Long trips (trips, bags, rules) save there too once you are signed in; this browser keeps a working copy, and edits made offline or signed out upload the next time you open the planner signed in.
   Home page places to eat (`setu_food_notes` → `cost_management_shops` → `akatsuki_places`) and day trips (`setu_day_trips`) load from and save to the hub too. Rows with `added_by = 'claude'` show "Added by Claude".
   Hubs (`setu_hubs` + `setu_spots`): areas worth a visit with the shops in them, a street map (Leaflet + OpenStreetMap) and the saved restaurants nearby. Home → Hubs, or Map → globe with Places and Friends (from Contlas `contacts`) layers.
 - **Signed out:** everything is saved in this browser only.

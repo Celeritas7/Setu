@@ -71,9 +71,3 @@ test('the offline page and its worker agree on the version', () => {
   const version = p => read(p).match(/const VERSION = '([^']+)'/)[1];
   assert.equal(version('js/research-offline.js'), version('research-import-sw.js'));
 });
-
-test('the planner shows a sign-in that loads late, without starting to save trips', () => {
-  const planner = bundle('Setu.dc.html');
-  assert.match(planner, /const seeAccount = [^\n]*accountUser/); assert.match(planner, /setInterval\(\(\) => \{ if \(seeAccount\(\)/);
-  assert.equal(planner.split('this.cloudStart()').length - 1, 2, 'only the original hook and its retry start saving');
-});
