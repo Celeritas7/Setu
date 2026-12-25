@@ -169,7 +169,7 @@ edits, sign-in changes, merges, deploys or spending without the user's OK. One P
 - [x] N4 · One header and back link on every page (Trip library, Trip session, Prompt Library, research pages, the long-trip
       planner: today "← Setu", "← Setu Home", "← HOME"), one sign-in state across them, and browser tests for each phone check.
 
-- [ ] N5 · Long trips save to the account: fix the planner's late sign-in hook so its existing save/load code runs. The first sync uploads this browser's trips to an empty account; needs the user's OK (found in N4).
+- [x] N5 · Long trips save to the account when signed in. Trips from every device are kept: edits made here, offline or signed out are uploaded, and a trip edited in two places stays as two.
 
 **After N:** the long-trip planner's phases from the same Weekly Focus entry: 3 · a saved trip that anchors the planner and
 persists; 4 · live fares, schedules and weather; 5 · alerts that reach you (email or push); 6 · a trip log of real costs and

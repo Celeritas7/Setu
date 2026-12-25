@@ -172,7 +172,14 @@ The bar is z-index 1100, above Leaflet. The ☰ menu is a full-screen panel (z-i
 carry the same look inline, so change all three together. Back goes to where a page lives: `index.html#plan` (My Plan) or Home. `openFromLink()` in
 `index.html` reads `#home #explore #eat #plan #account #login`; `setu.return` (sessionStorage) brings you back after signing in. The header files are in
 the offline list of `research-import-sw.js`: change its `VERSION` and the one in `js/research-offline.js` together. Tests: `tests/shared-header.test.mjs`.
-`Setu.dc.html` does not save trips to the account: its `onAuth` hook runs before `setu-hub.js` loads. Enabling it uploads the browser's trips; ask first.
+
+### Long trips saved to the account (N5)
+
+`Setu.dc.html` waits for `setu-hub.js`, then `cloudStart()` loads `setu_trips` / `setu_trip_bags` / `setu_trip_rules` and `mergeTrips()` joins them with this
+browser's trips. Nothing typed is dropped: an edit made here is kept, and a trip edited in two places stays as two trips ("… (copy from this browser)").
+Untouched example trips are never uploaded on their own. localStorage: `setu.trips.v1` working copy, `setu.cloudmap.v1` local id → row, `setu.trips.synced.v1`
+what the account last held (per user), `setu.trips.v1.pre-cloud` backup. Trips from one account are never uploaded to another. Loading and saving run under one
+browser lock, and `adopt()` takes the newest copy from another tab. Tests: `tests/long-trip-sync.test.mjs`.
 
 ### Save where I am
 
