@@ -56,3 +56,23 @@ test('the planner waits for the sign-in script and saves under one lock', () => 
   assert.match(page, /setInterval\(\(\) => \{ if \(connect\(\)/);
   assert.equal(page.split('oneTab(async').length - 1, 2);
 });
+test('opening an example lands on the account\'s version of that trip', () => {
+  const local = seedAll(); local.tripId = 'ph';
+  const cloud = set(trip('c1', 'Malvan'), { ...trip('c2', 'Philippines [city TBC]'), travellers: 2 });
+  const m = run({ local, cloud }); assert.equal(m.tripId, 'c2'); assert.equal(m.trips.length, 2);
+  assert.equal(run({ local: seedAll(), cloud, want: 'c2' }).tripId, 'c2');
+});
+
+const home = JSON.parse(readFileSync(new URL('../index.html', import.meta.url), 'utf8').match(/<script type="__bundler\/template">\n?([\s\S]*?)\s*<\/script>/)[1]);
+const body = home.slice(home.indexOf('  longTrips(){'), home.indexOf('  async pullLongTrips('));
+const SEED = seedAll().trips;
+const list = (store, acct) => new Function('read', 'TRIPS_KEY', 'SEED', 'acct', `return ({ _acct: acct, ${body} }).longTrips();`)(k => store[k] ?? null, 'setu.trips.v1', SEED, acct);
+test('Home lists the account\'s long trips, plus those only in this browser', () => {
+  const acct = { user: 'me', ...set({ ...trip('c2', 'Philippines [city TBC]'), travellers: 2 }) };
+  const fresh = list({}, acct);
+  assert.deepEqual(fresh.trips.map(t => [t.id, t.travellers]), [['ph', 2]]); assert.equal(fresh.rules[0].tripId, 'ph');
+  assert.deepEqual(names(list({ 'setu.trips.v1': set(trip('t1', 'Mine')) }, acct)), ['Mine', 'Philippines [city TBC]']);
+  assert.deepEqual(names(list({ 'setu.trips.v1': set(trip('t1', 'Private')), 'setu.trips.synced.v1': { user: 'other' } }, acct)), ['Philippines [city TBC]']);
+  assert.equal(list({}, null).trips.length, 5);
+});
+test('Home never touches the planner\'s id map', () => { assert.doesNotMatch(home, /setu\.pullTrips\(/); });

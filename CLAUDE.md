@@ -179,7 +179,8 @@ the offline list of `research-import-sw.js`: change its `VERSION` and the one in
 browser's trips. Nothing typed is dropped: an edit made here is kept, and a trip edited in two places stays as two trips ("… (copy from this browser)").
 Untouched example trips are never uploaded on their own. localStorage: `setu.trips.v1` working copy, `setu.cloudmap.v1` local id → row, `setu.trips.synced.v1`
 what the account last held (per user), `setu.trips.v1.pre-cloud` backup. Trips from one account are never uploaded to another. Loading and saving run under one
-browser lock, and `adopt()` takes the newest copy from another tab. Tests: `tests/long-trip-sync.test.mjs`.
+browser lock, and `adopt()` takes the newest copy from another tab. Home's Long trips list reads the same tables
+read-only (`pullLongTrips()` / `longTrips()` in `index.html`); it must not call `setu.pullTrips`, which rewrites the planner's id map. Tests: `tests/long-trip-sync.test.mjs`.
 
 ### Save where I am
 
