@@ -104,6 +104,12 @@ The forecast shows in the editor, on planned days in My plan and on the Home str
 When a day trip has a date and no pin, the browser looks up "<name>, <prefecture>" on OpenStreetMap and saves `lat/lng` on the trip.
 The trip page shows a Weather box (forecast, or "coming" / "from 15 days before"); the Home list adds the weather icon to the date.
 
+**Getting back (E4):** every day-trip page has a card with the last train and bus home, a taxi and a "Leave by" time. Stored in `setu_day_trips.getting_back`
+(jsonb, shape and migration in `sql/setu_e4_getting_back.sql`; until that is applied, signed-in saves stay in localStorage `setu.back.v1` and the card says so).
+`backCheck()` validates the form, `backView()` decides what shows. Leave by = the second-to-last departure − walk − 5 min. Every time and fare needs `src` = the
+operator's own page (not Google / Apple Maps) and `checked`; without both it shows "Not checked". Look for 運休 / 廃止 / 代行バス. Warnings after 60 days or when
+the timetable is for the wrong kind of day. Checklist ticks stay in the browser (`setu.backticks.v1`). Tests: `tests/getting-back.test.mjs`.
+
 ### Phases G–I data (filled with Claude.ai)
 
 `docs/fill-guide.md` is the guide to paste into Claude.ai. It covers the sit-long fields on `setu_food_notes` and `setu_spots`
