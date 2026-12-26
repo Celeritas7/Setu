@@ -1,4 +1,4 @@
--- Setu E4: the way home for each day trip. Additive only; nothing existing changes. NOT APPLIED until the user approves.
+-- Setu E4: the way home for each day trip. Additive only; nothing existing changes. Applied 2026-12-26.
 -- Shape (every time needs src = the operator's own page + checked = the date it was seen):
 -- { "main":"train"|"bus", "walk_min":15,
 --   "train":{"status":"runs"|"suspended"|"replacement","from":"Otaki","prev":"19:10","last":"20:25","days":"daily"|"weekday"|"holiday","src":"https://…","checked":"2026-12-26"},
